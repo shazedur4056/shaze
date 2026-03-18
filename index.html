@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Md. Shazedur Rahman — Computer Engineer & AI Researcher</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700&family=DM+Mono:wght@300;400;500&family=Syne:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#03070D;
+  --s1:#060D18;
+  --s2:#091222;
+  --card:#0B162A;
+  --blue:#3B8EFF;
+  --cyan:#00CFFF;
+  --gold:#FFC340;
+  --pink:#FF6BA8;
+  --purple:#8B7FFF;
+  --green:#00E8A2;
+  --red:#FF5C5C;
+  --white:#ECF0FF;
+  --light:#9AAAC8;
+  --muted:#5A6A8A;
+  --border:rgba(59,142,255,0.1);
+  --border2:rgba(59,142,255,0.2);
+  --border3:rgba(0,207,255,0.25);
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--white);font-family:'Syne',sans-serif;overflow-x:hidden;cursor:none;}
+
+/* CURSOR */
+#cur{position:fixed;width:8px;height:8px;background:var(--cyan);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s;}
+#curR{position:fixed;width:32px;height:32px;border:1px solid rgba(0,207,255,.3);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .25s,height .25s,opacity .25s;}
+
+/* ANIMATED BG */
+.bg-noise{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.4;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0;}
+.o1{width:600px;height:600px;background:rgba(59,142,255,.06);top:-200px;right:-100px;animation:orb1 15s ease-in-out infinite;}
+.o2{width:450px;height:450px;background:rgba(0,207,255,.04);bottom:-100px;left:-100px;animation:orb2 18s ease-in-out infinite;}
+.o3{width:250px;height:250px;background:rgba(139,127,255,.04);top:40%;left:35%;animation:orb3 12s ease-in-out infinite;}
+@keyframes orb1{0%,100%{transform:translate(0,0)}50%{transform:translate(-30px,25px)}}
+@keyframes orb2{0%,100%{transform:translate(0,0)}50%{transform:translate(25px,-20px)}}
+@keyframes orb3{0%,100%{transform:translate(0,0)}50%{transform:translate(-20px,30px)}}
+
+/* GRID LINES */
+.bg-grid{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    linear-gradient(rgba(59,142,255,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(59,142,255,.025) 1px,transparent 1px);
+  background-size:60px 60px;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:0 5%;height:68px;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(20px);background:rgba(3,7,13,.7);border-bottom:1px solid var(--border);}
+.logo{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900;font-style:italic;background:linear-gradient(110deg,var(--blue),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .3s;}
+.nav-links a:hover{color:var(--cyan);}
+.nav-hire{font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;padding:.55rem 1.4rem;border:1px solid rgba(0,207,255,.3);color:var(--cyan);background:rgba(0,207,255,.05);cursor:none;transition:all .3s;}
+.nav-hire:hover{background:rgba(0,207,255,.1);}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:8rem 5% 5rem;position:relative;z-index:1;max-width:1000px;margin:0 auto;}
+.hero-pre{display:inline-flex;align-items:center;gap:.7rem;font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);margin-bottom:2rem;opacity:0;animation:up .8s .1s forwards;}
+.hero-pre .dot{width:7px;height:7px;background:var(--cyan);border-radius:50%;animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.hero-name{font-family:'Playfair Display',serif;font-size:clamp(3.5rem,8vw,7rem);font-weight:900;line-height:.95;letter-spacing:-.03em;opacity:0;animation:up .8s .3s forwards;}
+.hero-name .it{font-style:italic;background:linear-gradient(110deg,var(--blue),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero-sub{margin-top:1.5rem;font-family:'DM Mono',monospace;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);opacity:0;animation:up .8s .5s forwards;}
+.hero-sub .hi{color:var(--cyan);}
+.hero-bio{margin-top:2rem;font-size:1rem;line-height:2;color:var(--light);max-width:640px;opacity:0;animation:up .8s .65s forwards;border-left:2px solid var(--blue);padding-left:1.5rem;}
+.hero-btns{display:flex;gap:1rem;margin-top:3rem;flex-wrap:wrap;opacity:0;animation:up .8s .8s forwards;}
+.btn-g{display:inline-block;padding:.9rem 2.5rem;font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:none;transition:all .3s;}
+.btn-fill{background:linear-gradient(110deg,var(--blue),var(--cyan));color:#fff;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));}
+.btn-fill:hover{opacity:.85;transform:translateY(-2px);}
+.btn-line{border:1px solid rgba(0,207,255,.3);color:var(--cyan);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));}
+.btn-line:hover{background:rgba(0,207,255,.07);}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:4rem;border:1px solid var(--border);opacity:0;animation:up .8s 1s forwards;}
+.hstat{padding:1.4rem 1.8rem;border-right:1px solid var(--border);position:relative;overflow:hidden;}
+.hstat:last-child{border-right:none;}
+.hstat::before{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--blue),var(--cyan));transform:scaleX(0);transform-origin:left;transition:transform .4s;}
+.hstat:hover::before{transform:scaleX(1);}
+.hsv{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:700;color:var(--cyan);line-height:1;}
+.hsl{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:.5rem;}
+
+@keyframes up{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+
+/* MARQUEE */
+.mwrap{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:1rem 0;background:var(--s1);position:relative;z-index:1;}
+.mtrack{display:flex;animation:scroll 25s linear infinite;white-space:nowrap;}
+.mitem{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);padding:0 3rem;}
+.msep{color:var(--cyan);}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+section{position:relative;z-index:1;}
+.sw{padding:7rem 5%;}
+.sw-narrow{max-width:900px;margin:0 auto;}
+.ey{display:flex;align-items:center;gap:.8rem;font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:var(--cyan);margin-bottom:1rem;}
+.ey::before{content:'';width:32px;height:1px;background:var(--cyan);flex:none;}
+.ey .num{color:var(--muted);}
+.sh{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:700;line-height:1.1;letter-spacing:-.025em;margin-bottom:.5rem;}
+.sh em{font-style:italic;color:var(--blue);}
+.sdesc{font-size:.9rem;color:var(--light);line-height:1.9;max-width:580px;margin-top:.8rem;}
+
+/* ABOUT */
+.abg{background:var(--s1);}
+.about-layout{display:grid;grid-template-columns:1.2fr 1fr;gap:6rem;align-items:start;margin-top:4rem;}
+.about-bio p{font-size:.95rem;line-height:2;color:var(--light);margin-bottom:1.3rem;}
+.about-bio strong{color:var(--white);}
+.about-bio a{color:var(--cyan);text-decoration:none;}
+.info-wrap{display:flex;flex-direction:column;gap:0;border:1px solid var(--border);}
+.irow{display:grid;grid-template-columns:.9fr 1fr;border-bottom:1px solid var(--border);}
+.irow:last-child{border-bottom:none;}
+.ik{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:1rem 1.2rem;background:rgba(59,142,255,.03);border-right:1px solid var(--border);display:flex;align-items:center;}
+.iv{font-size:.85rem;color:var(--white);padding:1rem 1.2rem;display:flex;align-items:center;}
+.lang-bars{margin-top:2rem;}
+.lbar{margin-bottom:1.2rem;}
+.lbar-head{display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.1em;margin-bottom:.5rem;}
+.lbar-name{color:var(--white);}
+.lbar-pct{color:var(--cyan);}
+.lbar-track{height:2px;background:rgba(59,142,255,.12);position:relative;}
+.lbar-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width 1.5s ease;}
+
+/* EDUCATION */
+.edu-timeline{margin-top:4rem;position:relative;}
+.edu-timeline::before{content:'';position:absolute;left:0;top:12px;bottom:0;width:1px;background:linear-gradient(to bottom,var(--blue),var(--cyan),rgba(0,207,255,.1));}
+.edu-item{padding:0 0 3.5rem 3.5rem;position:relative;opacity:0;transform:translateY(20px);transition:all .7s ease;}
+.edu-item.visible{opacity:1;transform:translateY(0);}
+.edu-dot{position:absolute;left:-5px;top:10px;width:11px;height:11px;border:2px solid var(--cyan);background:var(--bg);border-radius:50%;}
+.edu-dot::after{content:'';position:absolute;inset:2px;background:var(--cyan);border-radius:50%;animation:blink 3s infinite;}
+.edu-head{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.5rem;margin-bottom:.7rem;}
+.edu-year{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);background:rgba(0,207,255,.06);border:1px solid rgba(0,207,255,.15);padding:.25rem .75rem;}
+.edu-deg{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;line-height:1.2;margin-bottom:.4rem;}
+.edu-inst{font-size:.88rem;color:var(--blue);margin-bottom:.5rem;font-weight:500;}
+.edu-note{font-family:'DM Mono',monospace;font-size:.7rem;color:var(--muted);line-height:1.7;letter-spacing:.03em;}
+.edu-gpa{display:inline-flex;align-items:center;gap:.4rem;margin-top:.8rem;padding:.35rem 1rem;background:rgba(255,195,64,.07);border:1px solid rgba(255,195,64,.2);color:var(--gold);font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.1em;}
+
+/* SKILLS */
+.skbg{background:var(--s1);}
+.sk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-top:3.5rem;}
+.sk-cell{background:var(--bg);padding:2rem;transition:background .3s;}
+.sk-cell:hover{background:var(--card);}
+.sk-label{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);margin-bottom:1rem;}
+.sk-name{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;margin-bottom:1rem;}
+.sk-tags{display:flex;flex-wrap:wrap;gap:.4rem;}
+.sk-tag{font-family:'DM Mono',monospace;font-size:.62rem;padding:.3rem .7rem;background:rgba(59,142,255,.07);border:1px solid rgba(59,142,255,.18);color:var(--light);letter-spacing:.05em;transition:all .3s;}
+.sk-tag:hover{background:rgba(0,207,255,.1);border-color:rgba(0,207,255,.3);color:var(--cyan);}
+.sk-bar{margin-top:1rem;height:1px;background:var(--border);}
+.sk-bar-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));}
+
+/* RESEARCH */
+.res-rg{display:inline-flex;align-items:center;gap:.6rem;padding:.85rem 2rem;font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;background:linear-gradient(110deg,var(--blue),var(--cyan));color:#fff;text-decoration:none;margin:1.5rem 0 2.5rem;transition:opacity .3s;}
+.res-rg:hover{opacity:.85;}
+.res-filters{display:flex;gap:.5rem;margin-bottom:2.5rem;flex-wrap:wrap;}
+.res-f{padding:.5rem 1.3rem;font-family:'DM Mono',monospace;font-size:.63rem;letter-spacing:.1em;text-transform:uppercase;cursor:none;border:1px solid var(--border);background:transparent;color:var(--muted);transition:all .3s;}
+.res-f.on{border-color:rgba(0,207,255,.4);background:rgba(0,207,255,.08);color:var(--cyan);}
+.res-list{display:flex;flex-direction:column;gap:0;border:1px solid var(--border);}
+.res-item{padding:2rem 2.5rem;border-bottom:1px solid var(--border);position:relative;transition:background .3s;overflow:hidden;}
+.res-item:last-child{border-bottom:none;}
+.res-item:hover{background:rgba(59,142,255,.03);}
+.res-item::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;transform:scaleY(0);transform-origin:top;transition:transform .4s;}
+.res-item:hover::before{transform:scaleY(1);}
+.ri-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;margin-bottom:.8rem;}
+.ri-num{font-family:'Playfair Display',serif;font-size:4rem;font-weight:900;line-height:1;color:rgba(59,142,255,.06);flex:none;}
+.ri-cat{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:.5rem;}
+.ri-title{font-size:1.05rem;font-weight:500;line-height:1.55;color:var(--white);margin-bottom:.8rem;}
+.ri-desc{font-size:.8rem;color:var(--muted);line-height:1.8;margin-bottom:1rem;}
+.ri-tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:1rem;}
+.ri-tag{font-family:'DM Mono',monospace;font-size:.58rem;padding:.2rem .65rem;border:1px solid;letter-spacing:.05em;}
+.ri-link{font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.1em;text-decoration:none;display:inline-flex;align-items:center;gap:.3rem;border-bottom:1px solid;padding-bottom:.1rem;transition:opacity .3s;}
+.ri-link:hover{opacity:.7;}
+.res-stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-top:3rem;}
+.rstat{background:var(--bg);padding:1.5rem;text-align:center;}
+.rstatv{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--cyan);}
+.rstatl{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:.4rem;}
+
+/* EXTRACURRICULAR */
+.ext-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-top:3.5rem;}
+.ext-cell{background:var(--bg);padding:2rem;transition:background .3s;position:relative;overflow:hidden;}
+.ext-cell:hover{background:var(--card);}
+.ext-cell::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;transform:scaleX(0);transform-origin:left;transition:transform .4s;background:linear-gradient(90deg,var(--blue),var(--cyan));}
+.ext-cell:hover::after{transform:scaleX(1);}
+.ext-icon{font-size:1.8rem;margin-bottom:1rem;display:block;}
+.ext-role{font-size:.88rem;font-weight:600;margin-bottom:.4rem;}
+.ext-org{font-family:'DM Mono',monospace;font-size:.67rem;color:var(--muted);line-height:1.6;letter-spacing:.03em;}
+.ext-period{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.1em;color:var(--blue);margin-top:.7rem;border-top:1px solid var(--border);padding-top:.7rem;}
+
+/* CONTACT */
+.cbg{background:var(--s1);}
+.contact-layout{display:grid;grid-template-columns:1fr 1fr;gap:5rem;margin-top:4rem;}
+.contact-left{}
+.c-intro{font-size:.95rem;color:var(--light);line-height:1.9;margin-bottom:2.5rem;}
+.c-list{display:flex;flex-direction:column;gap:0;border:1px solid var(--border);}
+.c-row{display:grid;grid-template-columns:.8fr 1.2fr;border-bottom:1px solid var(--border);transition:background .3s;}
+.c-row:last-child{border-bottom:none;}
+.c-row:hover{background:rgba(59,142,255,.03);}
+.ck{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:1rem 1.2rem;background:rgba(59,142,255,.03);border-right:1px solid var(--border);display:flex;align-items:center;gap:.5rem;}
+.ck span{font-size:1rem;}
+.cv{font-size:.85rem;color:var(--white);padding:1rem 1.4rem;display:flex;align-items:center;}
+.cv a{color:var(--cyan);text-decoration:none;word-break:break-all;}
+.cv a:hover{text-decoration:underline;}
+.ref-block{margin-top:2.5rem;}
+.ref-title{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);margin-bottom:1rem;display:flex;align-items:center;gap:.6rem;}
+.ref-title::before{content:'';width:20px;height:1px;background:var(--cyan);}
+.refs{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;}
+.ref-card{background:var(--card);border:1px solid var(--border);padding:1.3rem;border-top:2px solid var(--blue);}
+.ref-name{font-size:.82rem;font-weight:600;margin-bottom:.5rem;color:var(--white);}
+.ref-detail{font-family:'DM Mono',monospace;font-size:.62rem;color:var(--muted);line-height:1.75;}
+.ref-detail a{color:var(--cyan);text-decoration:none;}
+.ref-rel{display:inline-block;margin-top:.5rem;font-size:.6rem;padding:.2rem .6rem;background:rgba(59,142,255,.08);border:1px solid rgba(59,142,255,.2);color:var(--blue);}
+
+/* Contact right — big text display */
+.contact-right{}
+.big-email{font-family:'Playfair Display',serif;font-size:clamp(1.2rem,2.5vw,2rem);font-style:italic;color:var(--white);word-break:break-all;line-height:1.4;margin-bottom:2rem;padding-bottom:2rem;border-bottom:1px solid var(--border);}
+.big-email a{color:var(--white);text-decoration:none;transition:color .3s;}
+.big-email a:hover{color:var(--cyan);}
+.contact-cta{background:linear-gradient(135deg,rgba(59,142,255,.08),rgba(0,207,255,.04));border:1px solid var(--border);padding:2.5rem;margin-bottom:2rem;}
+.cta-label{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);margin-bottom:1rem;}
+.cta-text{font-size:.88rem;color:var(--light);line-height:1.85;margin-bottom:1.5rem;}
+.social-links{display:flex;flex-direction:column;gap:.7rem;}
+.social-link{display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;background:var(--card);border:1px solid var(--border);text-decoration:none;transition:border-color .3s;}
+.social-link:hover{border-color:var(--border3);}
+.sl-icon{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);width:80px;flex:none;}
+.sl-val{font-size:.85rem;color:var(--white);}
+.sl-arr{margin-left:auto;color:var(--cyan);font-size:.8rem;}
+
+/* FOOTER */
+footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:2rem 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+.f-copy{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.1em;color:var(--muted);}
+.f-name{font-family:'Playfair Display',serif;font-size:.95rem;font-style:italic;color:var(--cyan);}
+.f-links{display:flex;gap:2rem;}
+.f-links a{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .3s;}
+.f-links a:hover{color:var(--cyan);}
+
+/* REVEAL */
+.rev{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.25,.46,.45,.94),transform .8s cubic-bezier(.25,.46,.45,.94);}
+.rev.on{opacity:1;transform:translateY(0);}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--blue),var(--cyan));}
+
+@media(max-width:900px){
+  .about-layout,.contact-layout{grid-template-columns:1fr;}
+  .sk-grid,.ext-grid{grid-template-columns:1fr 1fr;}
+  .hero-stats{grid-template-columns:1fr 1fr;}
+  .hstat{border-right:none;border-bottom:1px solid var(--border);}
+  .nav-links{display:none;}
+}
+@media(max-width:600px){
+  .sw{padding:4rem 5%;}
+  .sk-grid,.ext-grid,.res-stats-row{grid-template-columns:1fr;}
+  .refs{grid-template-columns:1fr;}
+  .hero-stats{grid-template-columns:1fr 1fr;}
+  footer{flex-direction:column;text-align:center;}
+  .irow{grid-template-columns:1fr;}
+  .ik{border-right:none;border-bottom:1px solid var(--border);}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="curR"></div>
+<div class="bg-noise"></div>
+<div class="bg-grid"></div>
+<div class="orb o1"></div>
+<div class="orb o2"></div>
+<div class="orb o3"></div>
+
+<!-- ══════ NAV ══════ -->
+<nav>
+  <div class="logo">SR</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#activities">Activities</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-hire" onclick="window.location='mailto:er.shazedurrahman@gmail.com'">Hire Me</button>
+</nav>
+
+<!-- ══════ HERO ══════ -->
+<section style="position:relative;z-index:1;">
+  <div class="hero">
+    <div class="hero-pre"><span class="dot"></span> MSc Student · Kyoto, Japan 🇯🇵</div>
+    <h1 class="hero-name">Md.<br>Shazedur<br><span class="it">Rahman</span></h1>
+    <p class="hero-sub">Computer Engineer · <span class="hi">AI Researcher</span> · Deep Learning · Cybersecurity</p>
+    <p class="hero-bio">
+      Aspiring Computer Engineer with a passion for <strong>Artificial Intelligence</strong> and <strong>Deep Learning</strong>. 
+      Currently pursuing MSc in Web System Development at <strong>Kyoto College of Graduate Studies for Informatics, Japan</strong>. 
+      BSc graduate from Daffodil International University with CGPA 3.82. 
+      5 research publications across Computer Science and Medical Sciences.
+    </p>
+    <div class="hero-btns">
+      <a href="#research" class="btn-g btn-fill">View Research →</a>
+      <a href="#contact" class="btn-g btn-line">Get In Touch</a>
+      <a href="https://sites.google.com/view/shazedur-rahman/home" target="_blank" class="btn-g btn-line">Google Sites ↗</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hsv">3.82</div><div class="hsl">BSc CGPA</div></div>
+      <div class="hstat"><div class="hsv">5</div><div class="hsl">Publications</div></div>
+      <div class="hstat"><div class="hsv">2nd</div><div class="hsl">MSc Semester</div></div>
+      <div class="hstat"><div class="hsv">JP</div><div class="hsl">Current Location</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ MARQUEE ══════ -->
+<div class="mwrap">
+  <div class="mtrack" id="mT"></div>
+</div>
+
+<!-- ══════ ABOUT ══════ -->
+<section id="about" class="abg">
+  <div class="sw">
+    <div class="sw-narrow">
+      <div class="ey"><span class="num">01 —</span> About Me</div>
+      <h2 class="sh">A passionate engineer<br>on a <em>global journey</em></h2>
+      <div class="about-layout rev">
+        <div class="about-bio">
+          <p>I am <strong>Md. Shazedur Rahman</strong>, a Computer Science Engineer passionate about building intelligent systems. Born on December 31, 2000 in Dinajpur, Bangladesh, I have always been driven by curiosity about how technology can solve real-world problems.</p>
+          <p>After completing my <strong>BSc in Computer Science & Engineering</strong> from Daffodil International University with a CGPA of 3.82, I am now pursuing my <strong>MSc in Web System Development</strong> at <a href="https://www.kcgi.ac.jp" target="_blank">Kyoto College of Graduate Studies for Informatics</a>, Japan — currently in my 2nd semester.</p>
+          <p>My research spans <strong>Deep Learning for agricultural disease detection</strong>, <strong>AI-powered insurance processing</strong>, and <strong>medical sciences</strong> — demonstrating my interdisciplinary approach to technology and science.</p>
+          <div class="lang-bars" style="margin-top:2rem;">
+            <div class="ey" style="margin-bottom:1.2rem;">Languages</div>
+            <div class="lbar">
+              <div class="lbar-head"><span class="lbar-name">Bengali</span><span class="lbar-pct">Native</span></div>
+              <div class="lbar-track"><div class="lbar-fill" style="width:100%"></div></div>
+            </div>
+            <div class="lbar">
+              <div class="lbar-head"><span class="lbar-name">English</span><span class="lbar-pct">Professional</span></div>
+              <div class="lbar-track"><div class="lbar-fill" style="width:78%"></div></div>
+            </div>
+            <div class="lbar">
+              <div class="lbar-head"><span class="lbar-name">Japanese</span><span class="lbar-pct">Learning</span></div>
+              <div class="lbar-track"><div class="lbar-fill" style="width:25%"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="info-wrap">
+          <div class="irow"><div class="ik">Full Name</div><div class="iv">Md. Shazedur Rahman</div></div>
+          <div class="irow"><div class="ik">Date of Birth</div><div class="iv">31 December 2000</div></div>
+          <div class="irow"><div class="ik">Nationality</div><div class="iv">Bangladeshi 🇧🇩</div></div>
+          <div class="irow"><div class="ik">Marital Status</div><div class="iv">Single</div></div>
+          <div class="irow"><div class="ik">Current Location</div><div class="iv">Kyoto, Japan 🇯🇵</div></div>
+          <div class="irow"><div class="ik">Home Address</div><div class="iv" style="font-size:.78rem;line-height:1.6;">Ward No. 01, Uttar-Sujapur,<br>Fulbari, Dinajpur, Bangladesh</div></div>
+          <div class="irow"><div class="ik">Email</div><div class="iv" style="font-size:.75rem;word-break:break-all;">er.shazedurrahman@gmail.com</div></div>
+          <div class="irow"><div class="ik">Phone</div><div class="iv">+8801783189816</div></div>
+          <div class="irow"><div class="ik">Current Program</div><div class="iv" style="font-size:.78rem;line-height:1.5;">MSc — Web System Development, 2nd Semester</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ EDUCATION ══════ -->
+<section id="education">
+  <div class="sw">
+    <div class="sw-narrow">
+      <div class="ey"><span class="num">02 —</span> Education</div>
+      <h2 class="sh">Academic <em>Journey</em></h2>
+      <p class="sdesc">From the classrooms of Dinajpur to the innovation hub of Kyoto, Japan.</p>
+      <div class="edu-timeline">
+
+        <div class="edu-item">
+          <div class="edu-dot"></div>
+          <div class="edu-head">
+            <div>
+              <div class="edu-deg">MSc in Web System Development</div>
+              <div class="edu-inst">The Kyoto College of Graduate Studies for Informatics, Japan 🇯🇵</div>
+            </div>
+            <div class="edu-year">2025 — Present</div>
+          </div>
+          <div class="edu-note">Currently in 2nd semester. Studying advanced web systems, informatics and emerging technologies in Kyoto, Japan. Focusing on full-stack web development and applied research.</div>
+          <div class="edu-gpa">✦ Currently Enrolled — 2nd Semester</div>
+        </div>
+
+        <div class="edu-item">
+          <div class="edu-dot"></div>
+          <div class="edu-head">
+            <div>
+              <div class="edu-deg">BSc in Computer Science & Engineering</div>
+              <div class="edu-inst">Daffodil International University, Dhaka, Bangladesh</div>
+            </div>
+            <div class="edu-year">Dec 2019 — Jun 2024</div>
+          </div>
+          <div class="edu-note">4.5-year program covering AI, Deep Learning, Cybersecurity, Software Engineering, Database Management, and Networking. Graduated with strong academic performance and active research involvement.</div>
+          <div class="edu-gpa">✦ CGPA: 3.82 / 4.00</div>
+        </div>
+
+        <div class="edu-item">
+          <div class="edu-dot"></div>
+          <div class="edu-head">
+            <div>
+              <div class="edu-deg">Higher Secondary Certificate (HSC)</div>
+              <div class="edu-inst">Amena Baki Residential Model School & College, Dinajpur</div>
+            </div>
+            <div class="edu-year">Feb 2017 — Dec 2019</div>
+          </div>
+          <div class="edu-note">Science group. Excelled in Mathematics, Physics, Chemistry and Biology. Residential campus experience built discipline and leadership qualities.</div>
+          <div class="edu-gpa">✦ GPA: 4.43 / 5.00</div>
+        </div>
+
+        <div class="edu-item">
+          <div class="edu-dot"></div>
+          <div class="edu-head">
+            <div>
+              <div class="edu-deg">Secondary School Certificate (SSC)</div>
+              <div class="edu-inst">Amena Baki Residential Model School & College, Dinajpur</div>
+            </div>
+            <div class="edu-year">Jan 2014 — Dec 2016</div>
+          </div>
+          <div class="edu-note">Science group. Built a solid academic foundation in Mathematics, Physics, Chemistry and General Science.</div>
+          <div class="edu-gpa">✦ GPA: 4.50 / 5.00</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ SKILLS ══════ -->
+<section id="skills" class="skbg">
+  <div class="sw">
+    <div class="sw-narrow">
+      <div class="ey"><span class="num">03 —</span> Technical Skills</div>
+      <h2 class="sh">What I <em>Work With</em></h2>
+      <div class="sk-grid rev">
+        <div class="sk-cell">
+          <div class="sk-label">01 — Languages</div>
+          <div class="sk-name">Programming</div>
+          <div class="sk-tags"><span class="sk-tag">C</span><span class="sk-tag">C++</span><span class="sk-tag">Java</span><span class="sk-tag">Python</span></div>
+          <div class="sk-bar" style="margin-top:1.2rem;"><div class="sk-bar-fill" style="width:85%"></div></div>
+        </div>
+        <div class="sk-cell">
+          <div class="sk-label">02 — Frontend</div>
+          <div class="sk-name">Web Technologies</div>
+          <div class="sk-tags"><span class="sk-tag">HTML</span><span class="sk-tag">CSS</span><span class="sk-tag">JavaScript</span><span class="sk-tag">PHP</span></div>
+          <div class="sk-bar" style="margin-top:1.2rem;"><div class="sk-bar-fill" style="width:80%"></div></div>
+        </div>
+        <div class="sk-cell">
+          <div class="sk-label">03 — Database</div>
+          <div class="sk-name">Data Management</div>
+          <div class="sk-tags"><span class="sk-tag">MySQL</span><span class="sk-tag">MongoDB</span></div>
+          <div class="sk-bar" style="margin-top:1.2rem;"><div class="sk-bar-fill" style="width:75%"></div></div>
+        </div>
+        <div class="sk-cell">
+          <div class="sk-label">04 — Tools</div>
+          <div class="sk-name">Dev Environment</div>
+          <div class="sk-tags"><span class="sk-tag">Git</span><span class="sk-tag">VS Code</span><span class="sk-tag">Eclipse</span><span class="sk-tag">Node.js</span></div>
+          <div class="sk-bar" style="margin-top:1.2rem;"><div class="sk-bar-fill" style="width:82%"></div></div>
+        </div>
+        <div class="sk-cell">
+          <div class="sk-label">05 — AI</div>
+          <div class="sk-name">Deep Learning</div>
+          <div class="sk-tags"><span class="sk-tag">Deep Learning</span><span class="sk-tag">CNN</span><span class="sk-tag">Image Processing</span><span class="sk-tag">TensorFlow</span></div>
+          <div class="sk-bar" style="margin-top:1.2rem;"><div class="sk-bar-fill" style="width:78%"></div></div>
+        </div>
+        <div class="sk-cell">
+          <div class="sk-label">06 — Systems</div>
+          <div class="sk-name">Security & OS</div>
+          <div class="sk-tags"><span class="sk-tag">Windows</span><span class="sk-tag">Linux</span><span class="sk-tag">Cybersecurity</span><span class="sk-tag">Networking</span></div>
+          <div class="sk-bar" style="margin-top:1.2rem;"><div class="sk-bar-fill" style="width:70%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ RESEARCH ══════ -->
+<section id="research">
+  <div class="sw">
+    <div class="sw-narrow">
+      <div class="ey"><span class="num">04 —</span> Research</div>
+      <h2 class="sh">Published <em>Papers</em></h2>
+      <p class="sdesc">5 publications spanning Artificial Intelligence, Computer Science and Medical Sciences.</p>
+      <a href="https://www.researchgate.net/profile/Md-Rahman-1768" target="_blank" class="res-rg rev">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19.586 0H4.414C1.979 0 0 1.979 0 4.414v15.172C0 22.021 1.979 24 4.414 24h15.172C22.021 24 24 22.021 24 19.586V4.414C24 1.979 22.021 0 19.586 0zM12 17.5c-3.038 0-5.5-2.462-5.5-5.5S8.962 6.5 12 6.5c1.8 0 3.394.866 4.4 2.2l-1.6 1.2C14.1 8.9 13.1 8.5 12 8.5c-1.933 0-3.5 1.567-3.5 3.5s1.567 3.5 3.5 3.5c1.544 0 2.869-.999 3.348-2.386H12V11h5.4c.066.386.1.784.1 1.192C17.5 15.099 15.038 17.5 12 17.5z"/></svg>
+        View All on ResearchGate →
+      </a>
+      <div class="res-filters rev">
+        <button class="res-f on" onclick="fp('all',this)">All Papers (5)</button>
+        <button class="res-f" onclick="fp('cs',this)">Computer Science (2)</button>
+        <button class="res-f" onclick="fp('med',this)">Medical Sciences (3)</button>
+      </div>
+      <div class="res-list rev" id="rList">
+
+        <div class="res-item" data-c="cs" style="--ac:var(--cyan);">
+          <style>.res-item[data-c='cs']:hover::before{background:var(--cyan);}</style>
+          <div class="ri-head">
+            <div style="flex:1;">
+              <div class="ri-cat" style="color:var(--cyan);">Computer Science · Deep Learning · Agriculture</div>
+              <div class="ri-title">A Proposed Deep Learning Architecture for Dragon Fruit Disease Detection</div>
+              <div class="ri-desc">Developed a novel CNN-based architecture capable of accurately identifying diseases in dragon fruit plants through image analysis. The model supports agricultural decision-making and aims to reduce crop losses through automated, real-time visual inspection.</div>
+              <div class="ri-tags">
+                <span class="ri-tag" style="color:var(--cyan);border-color:rgba(0,207,255,.25);">CNN</span>
+                <span class="ri-tag" style="color:var(--cyan);border-color:rgba(0,207,255,.25);">Deep Learning</span>
+                <span class="ri-tag" style="color:var(--cyan);border-color:rgba(0,207,255,.25);">Agriculture AI</span>
+                <span class="ri-tag" style="color:var(--cyan);border-color:rgba(0,207,255,.25);">Image Classification</span>
+                <span class="ri-tag" style="color:var(--cyan);border-color:rgba(0,207,255,.25);">Python</span>
+              </div>
+              <a href="https://www.researchgate.net/profile/Md-Rahman-1768" target="_blank" class="ri-link" style="color:var(--cyan);border-color:rgba(0,207,255,.3);">View on ResearchGate →</a>
+            </div>
+            <div class="ri-num">01</div>
+          </div>
+        </div>
+
+        <div class="res-item" data-c="cs">
+          <div class="ri-head">
+            <div style="flex:1;">
+              <div class="ri-cat" style="color:var(--gold);">Computer Science · Deep Learning · InsurTech</div>
+              <div class="ri-title">Optimizing Vehicle Insurance Processing Through Advanced Deep Learning Models</div>
+              <div class="ri-desc">Applied advanced deep learning models to streamline and automate vehicle insurance processing workflows, covering damage assessment, claim verification and processing efficiency improvements through AI-driven pipelines.</div>
+              <div class="ri-tags">
+                <span class="ri-tag" style="color:var(--gold);border-color:rgba(255,195,64,.25);">Automation</span>
+                <span class="ri-tag" style="color:var(--gold);border-color:rgba(255,195,64,.25);">Computer Vision</span>
+                <span class="ri-tag" style="color:var(--gold);border-color:rgba(255,195,64,.25);">Insurance AI</span>
+                <span class="ri-tag" style="color:var(--gold);border-color:rgba(255,195,64,.25);">Optimization</span>
+              </div>
+              <a href="https://www.researchgate.net/profile/Md-Rahman-1768" target="_blank" class="ri-link" style="color:var(--gold);border-color:rgba(255,195,64,.3);">View on ResearchGate →</a>
+            </div>
+            <div class="ri-num">02</div>
+          </div>
+        </div>
+
+        <div class="res-item" data-c="med">
+          <div class="ri-head">
+            <div style="flex:1;">
+              <div class="ri-cat" style="color:var(--pink);">Medical Science · Biochemistry · Public Health</div>
+              <div class="ri-title">Effect of Cigarette Smoking on Serum Homocysteine and Vitamin B12 Levels in Apparently Healthy Male Smokers</div>
+              <div class="ri-desc">Investigated the biochemical impact of cigarette smoking on serum homocysteine and vitamin B12 levels in apparently healthy male smokers. Findings contribute to understanding smoking-related cardiovascular and nutritional health risks.</div>
+              <div class="ri-tags">
+                <span class="ri-tag" style="color:var(--pink);border-color:rgba(255,107,168,.25);">Biochemistry</span>
+                <span class="ri-tag" style="color:var(--pink);border-color:rgba(255,107,168,.25);">Public Health</span>
+                <span class="ri-tag" style="color:var(--pink);border-color:rgba(255,107,168,.25);">Homocysteine</span>
+                <span class="ri-tag" style="color:var(--pink);border-color:rgba(255,107,168,.25);">Vitamin B12</span>
+                <span class="ri-tag" style="color:var(--pink);border-color:rgba(255,107,168,.25);">Smoking</span>
+              </div>
+              <a href="https://www.researchgate.net/profile/Md-Rahman-1768" target="_blank" class="ri-link" style="color:var(--pink);border-color:rgba(255,107,168,.3);">View on ResearchGate →</a>
+            </div>
+            <div class="ri-num">03</div>
+          </div>
+        </div>
+
+        <div class="res-item" data-c="med">
+          <div class="ri-head">
+            <div style="flex:1;">
+              <div class="ri-cat" style="color:var(--purple);">Medical Science · Cardiology · Meta-analysis</div>
+              <div class="ri-title">Impact of Omega-3 Fatty Acids on Cardiovascular Disease Prevention: An Updated Meta-analysis of RCTs</div>
+              <div class="ri-desc">Conducted an updated meta-analysis of randomized controlled trials (RCTs) examining the effects of omega-3 fatty acid supplementation on cardiovascular disease prevention, risk reduction and patient outcomes across multiple cohorts.</div>
+              <div class="ri-tags">
+                <span class="ri-tag" style="color:var(--purple);border-color:rgba(139,127,255,.25);">Meta-analysis</span>
+                <span class="ri-tag" style="color:var(--purple);border-color:rgba(139,127,255,.25);">Cardiology</span>
+                <span class="ri-tag" style="color:var(--purple);border-color:rgba(139,127,255,.25);">Omega-3</span>
+                <span class="ri-tag" style="color:var(--purple);border-color:rgba(139,127,255,.25);">RCT</span>
+                <span class="ri-tag" style="color:var(--purple);border-color:rgba(139,127,255,.25);">CVD Prevention</span>
+              </div>
+              <a href="https://www.researchgate.net/profile/Md-Rahman-1768" target="_blank" class="ri-link" style="color:var(--purple);border-color:rgba(139,127,255,.3);">View on ResearchGate →</a>
+            </div>
+            <div class="ri-num">04</div>
+          </div>
+        </div>
+
+        <div class="res-item" data-c="med">
+          <div class="ri-head">
+            <div style="flex:1;">
+              <div class="ri-cat" style="color:var(--green);">Medical Science · Cardiology · Bangladesh Study</div>
+              <div class="ri-title">QTc Dispersion as a Predictor of Coronary Artery Disease Severity in Bangladeshi Patients with Chronic Coronary Syndromes</div>
+              <div class="ri-desc">Evaluated QTc dispersion as a non-invasive electrocardiographic predictor of coronary artery disease severity in Bangladeshi patients diagnosed with chronic coronary syndromes, offering clinically relevant insights for cardiac risk stratification in South Asian populations.</div>
+              <div class="ri-tags">
+                <span class="ri-tag" style="color:var(--green);border-color:rgba(0,232,162,.25);">QTc Dispersion</span>
+                <span class="ri-tag" style="color:var(--green);border-color:rgba(0,232,162,.25);">Coronary Artery Disease</span>
+                <span class="ri-tag" style="color:var(--green);border-color:rgba(0,232,162,.25);">ECG</span>
+                <span class="ri-tag" style="color:var(--green);border-color:rgba(0,232,162,.25);">Cardiac Risk</span>
+                <span class="ri-tag" style="color:var(--green);border-color:rgba(0,232,162,.25);">Bangladesh 🇧🇩</span>
+              </div>
+              <a href="https://www.researchgate.net/profile/Md-Rahman-1768" target="_blank" class="ri-link" style="color:var(--green);border-color:rgba(0,232,162,.3);">View on ResearchGate →</a>
+            </div>
+            <div class="ri-num">05</div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="res-stats-row rev">
+        <div class="rstat"><div class="rstatv">5</div><div class="rstatl">Total Papers</div></div>
+        <div class="rstat"><div class="rstatv">2</div><div class="rstatl">CS / AI</div></div>
+        <div class="rstat"><div class="rstatv">3</div><div class="rstatl">Medical</div></div>
+        <div class="rstat"><div class="rstatv"><a href="https://www.researchgate.net/profile/Md-Rahman-1768" target="_blank" style="color:var(--cyan);text-decoration:none;font-size:1.2rem;">RG ↗</a></div><div class="rstatl">ResearchGate</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ EXTRACURRICULAR ══════ -->
+<section id="activities" class="skbg">
+  <div class="sw">
+    <div class="sw-narrow">
+      <div class="ey"><span class="num">05 —</span> Activities</div>
+      <h2 class="sh">Leadership & <em>Community</em></h2>
+      <div class="ext-grid rev">
+        <div class="ext-cell">
+          <span class="ext-icon">👑</span>
+          <div class="ext-role">President</div>
+          <div class="ext-org">Daffodil Allium Association (DAA)<br>Chirirbandor, Dinajpur</div>
+          <div class="ext-period">October 2023 — Present</div>
+        </div>
+        <div class="ext-cell">
+          <span class="ext-icon">🤝</span>
+          <div class="ext-role">Executive Member</div>
+          <div class="ext-org">DIU Voluntary Service Club<br>(DIA VISA), DIU</div>
+          <div class="ext-period">February 2021 — January 2023</div>
+        </div>
+        <div class="ext-cell">
+          <span class="ext-icon">🩸</span>
+          <div class="ext-role">Former Member</div>
+          <div class="ext-org">DIU Blood Donors Club<br>Daffodil International University</div>
+          <div class="ext-period">January 2021 — March 2023</div>
+        </div>
+        <div class="ext-cell">
+          <span class="ext-icon">📰</span>
+          <div class="ext-role">Former Member</div>
+          <div class="ext-org">Daffodil Prothom Alo Bandhu Sabha<br>DIA Club</div>
+          <div class="ext-period">2021 — April 2024</div>
+        </div>
+        <div class="ext-cell">
+          <span class="ext-icon">🌏</span>
+          <div class="ext-role">Multilingual</div>
+          <div class="ext-org">Bengali (Native)<br>English (Professional)<br>Japanese (Learning)</div>
+          <div class="ext-period">Languages</div>
+        </div>
+        <div class="ext-cell">
+          <span class="ext-icon">🎓</span>
+          <div class="ext-role">International Student</div>
+          <div class="ext-org">Currently studying in Japan —<br>Kyoto, one of Japan's most<br>culturally rich cities</div>
+          <div class="ext-period">2025 — Present</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ CONTACT ══════ -->
+<section id="contact" class="cbg">
+  <div class="sw">
+    <div class="sw-narrow">
+      <div class="ey"><span class="num">06 —</span> Contact</div>
+      <h2 class="sh">Let's <em>Connect</em></h2>
+      <div class="contact-layout">
+        <div class="contact-left rev">
+          <p class="c-intro">Open to research collaborations, internship opportunities, academic partnerships and professional connections. I respond within 24 hours.</p>
+          <div class="c-list">
+            <div class="c-row"><div class="ck"><span>✉️</span> Email</div><div class="cv"><a href="mailto:er.shazedurrahman@gmail.com">er.shazedurrahman@gmail.com</a></div></div>
+            <div class="c-row"><div class="ck"><span>📱</span> Phone</div><div class="cv">+8801783189816</div></div>
+            <div class="c-row"><div class="ck"><span>📍</span> Location</div><div class="cv">Kyoto, Japan 🇯🇵</div></div>
+            <div class="c-row"><div class="ck"><span>🏠</span> Home</div><div class="cv" style="font-size:.78rem;">Fulbari, Dinajpur, BD 🇧🇩</div></div>
+            <div class="c-row"><div class="ck"><span>🔬</span> Research</div><div class="cv"><a href="https://www.researchgate.net/profile/Md-Rahman-1768" target="_blank">ResearchGate Profile ↗</a></div></div>
+            <div class="c-row"><div class="ck"><span>🌐</span> Website</div><div class="cv"><a href="https://sites.google.com/view/shazedur-rahman/home" target="_blank">Google Sites ↗</a></div></div>
+          </div>
+          <div class="ref-block">
+            <div class="ref-title">References</div>
+            <div class="refs">
+              <div class="ref-card">
+                <div class="ref-name">Mr. Dewan Mamun Raza</div>
+                <div class="ref-detail">
+                  Professor, Dept. of CSE<br>
+                  Daffodil International University<br>
+                  <a href="mailto:dewan.cse@diu.edu.bd">dewan.cse@diu.edu.bd</a><br>
+                  +8801730967205
+                </div>
+                <span class="ref-rel">Thesis Supervisor</span>
+              </div>
+              <div class="ref-card">
+                <div class="ref-name">Mr. Abdus Sattar</div>
+                <div class="ref-detail">
+                  Asst. Professor & Coordinator<br>
+                  Dept. of CSE, DIU<br>
+                  <a href="mailto:abdus.cse@diu.edu.bd">abdus.cse@diu.edu.bd</a><br>
+                  +8801818392800
+                </div>
+                <span class="ref-rel">Academic Reference</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="contact-right rev">
+          <div class="big-email">
+            <a href="mailto:er.shazedurrahman@gmail.com">er.shazedurrahman<br>@gmail.com</a>
+          </div>
+          <div class="contact-cta">
+            <div class="cta-label">Open to Opportunities</div>
+            <div class="cta-text">I am actively looking for research collaborations, internship positions, and opportunities to contribute to impactful AI and technology projects. Let's build something meaningful together.</div>
+            <a href="mailto:er.shazedurrahman@gmail.com" class="btn-g btn-fill" style="display:inline-block;">Send an Email →</a>
+          </div>
+          <div class="social-links">
+            <a href="https://www.researchgate.net/profile/Md-Rahman-1768" target="_blank" class="social-link">
+              <span class="sl-icon">ResearchGate</span>
+              <span class="sl-val">Md-Rahman-1768</span>
+              <span class="sl-arr">↗</span>
+            </a>
+            <a href="https://sites.google.com/view/shazedur-rahman/home" target="_blank" class="social-link">
+              <span class="sl-icon">Google Sites</span>
+              <span class="sl-val">shazedur-rahman</span>
+              <span class="sl-arr">↗</span>
+            </a>
+            <a href="mailto:er.shazedurrahman@gmail.com" class="social-link">
+              <span class="sl-icon">Email</span>
+              <span class="sl-val">er.shazedurrahman@gmail.com</span>
+              <span class="sl-arr">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ FOOTER ══════ -->
+<footer>
+  <div class="f-copy">© 2025 <span class="f-name">Md. Shazedur Rahman</span> — All rights reserved.</div>
+  <div class="f-links">
+    <a href="https://www.researchgate.net/profile/Md-Rahman-1768" target="_blank">ResearchGate</a>
+    <a href="https://sites.google.com/view/shazedur-rahman/home" target="_blank">Website</a>
+    <a href="mailto:er.shazedurrahman@gmail.com">Email</a>
+  </div>
+</footer>
+
+<script>
+// Cursor
+const cur=document.getElementById('cur'),cr=document.getElementById('curR');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function a(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;cr.style.left=rx+'px';cr.style.top=ry+'px';requestAnimationFrame(a);})();
+document.querySelectorAll('a,button,.sk-cell,.res-item,.ext-cell,.c-row,.hstat,.social-link').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='14px';cur.style.height='14px';cr.style.width='48px';cr.style.height='48px';cr.style.opacity='.18';});
+  el.addEventListener('mouseleave',()=>{cur.style.width='8px';cur.style.height='8px';cr.style.width='32px';cr.style.height='32px';cr.style.opacity='1';});
+});
+
+// Marquee
+const items=['AI & Deep Learning','Computer Science','Web System Development','Cybersecurity','Bangladesh 🇧🇩','Kyoto Japan 🇯🇵','MSc Informatics','Deep Learning Research','Medical Sciences','Image Processing'];
+const t=document.getElementById('mT');let h='';
+for(let i=0;i<3;i++)items.forEach(x=>{h+=`<span class="mitem">${x}<span class="msep"> ✦ </span></span>`;});
+t.innerHTML=h;
+
+// Scroll Reveal
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('on');});},{threshold:.1});
+document.querySelectorAll('.rev,.edu-item').forEach(el=>obs.observe(el));
+
+// Research Filter
+function fp(cat,btn){
+  document.querySelectorAll('.res-f').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('.res-item').forEach(i=>{
+    i.style.display=(cat==='all'||i.dataset.c===cat)?'block':'none';
+  });
+}
+</script>
+</body>
+</html>
